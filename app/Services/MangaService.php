@@ -1,9 +1,10 @@
 <?php
 
+namespace App\Services;
+use App\Exceptions\UserException;
 use App\Models\Manga;
 use Exception;
 use Illuminate\Database\QueryException;
-use App\Exception\UserException;
 
 class MangaService{
     public function getListManga()

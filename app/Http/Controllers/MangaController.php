@@ -1,21 +1,23 @@
 <?php
 
+namespace App\Http\Controllers;
 use App\Services\MangaService;
 use Exception;
 use Illuminate\Http\Request;
 
+
 class MangaController extends Controller
 {
-   public function listManga() {
+   public function listMangas() {
        try {
            $service = new MangaService();
-           $mangas = $service->getlistMangas();
+           $mangas = $service->getListManga();
            foreach ($mangas as $manga) {
                if (!file_exists('assets\\images\\' . $manga->couverture)) {
                    $manga->couverture = 'erreur.png';
                }
            }
-           return view('listManga', compact('mangas'));
+           return view('listMangas', compact('mangas'));
        } catch (Exception $exception) {
            return view('error', compact('exception'));
        }
