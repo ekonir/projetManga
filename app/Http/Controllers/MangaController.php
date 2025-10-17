@@ -5,13 +5,12 @@ namespace App\Http\Controllers;
 use App\Services\DessinateurService;
 use App\Services\GenreService;
 use App\Services\MangaService;
-
 use App\Services\ScenaristeService;
+
 use Exception;
 use Illuminate\Http\Request;
 use App\Models\Manga;
-use App\Models\Dessinateur;
-use App\Models\Scenariste;
+
 
 class MangaController extends Controller
 {
@@ -38,12 +37,12 @@ class MangaController extends Controller
            $service = new GenreService();
            $genres = $service->getListGenres();
            $service = new DessinateurService();
-           $dessinateur= $service->getListDessinateur();
+           $dessinateurs= $service->getListDessinateur();
            $service = new ScenaristeService();
-           $Scenariste = $service->getListScenariste();
+           $scenaristes = $service->getListScenariste();
 
 
-           return view('formManga', compact('manga','genres'));
+           return view('formManga', compact('manga','genres','dessinateurs','scenaristes'));
 
        } catch(Exception $exception) {
            return view('error', compact('exception'));
