@@ -1,7 +1,8 @@
 @extends("layout.master")
 
 @section('content')
-    <form method="POST" action=" ">
+    <form method="POST" action="{{route('validManga')}}" enctype="multipart/form-data">
+        >
         {{ csrf_field() }}
         <input type="hidden" name="id" value="{{$manga -> id_manga}}">
 
@@ -73,11 +74,8 @@
             <hr>
             <div class="form-group">
                 <div class="col-md-12 col-md-offset-3">
-                    <button type="submit" class="btn btn-primary" action="{{route('validManga')}}">
-                        Valider
-                    </button>
-                    <button type="button" class="btn btn-secondary"
-                            onclick="if (confirm('Annuler la saisie ?')) window.location='{{ route('listManga') }}'; ">
+                    <button type="submit" class="btn btn-primary"> Valider </button>
+                    <button type="button" class="btn btn-secondary" onclick="if (confirm('Annuler la saisie ?')) window.location='{{ route('listMangas') }}'; ">
                         Annuler
                     </button>
                 </div>

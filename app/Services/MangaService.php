@@ -6,7 +6,8 @@ use App\Models\Manga;
 use Exception;
 use Illuminate\Database\QueryException;
 
-class MangaService{
+class MangaService
+{
     public function getListManga()
     {
         try {
@@ -22,4 +23,26 @@ class MangaService{
             throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
         }
     }
+
+    public function saveManga(Manga $manga)
+    {
+        try {
+            $manga->save();
+        } catch (QueryException $exception) {
+            if (!$manga->id_genre) {
+                $userMessage = 'Vous devez sélectionner un genre';
+            } else if (!$manga->id_dessinateur) {
+                $userMessage = 'Vous devez sélectionner un dessinateur';
+            } else if (!$manga->id_scenariste) {
+                $userMessage = 'Vous devez sélectionner un scénariste';
+            } else if (!$manga->couverture) {
+                $userMessage = 'Vous devez sélectionner une image de couverture';
+            } else {
+                $userMessage = 'Impossible de mettre à jour la base de données.';
+            }
+
+            throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
+        }
+    }
+
 }

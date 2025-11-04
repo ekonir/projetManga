@@ -27,8 +27,8 @@
                             Lister <i class="bi bi-collection"></i>
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('listManga') }}">Tous</a></li>
-                            <li><a class="dropdown-item" href="{{ route('listManga') }}">Par genre</a></li>
+                            <li><a class="dropdown-item" href="{{ route('listMangas') }}">Tous</a></li>
+                            <li><a class="dropdown-item" href="{{ route('listMangas') }}">Par genre</a></li>
                         </ul>
                     </li>
                     <li class="nav-item">
