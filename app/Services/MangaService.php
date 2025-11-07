@@ -16,7 +16,7 @@ class MangaService
                 ->join('genre', 'genre.id_genre', '=', 'manga.id_genre')
                 ->join('dessinateur', 'dessinateur.id_dessinateur', '=', 'manga.id_dessinateur')
                 ->join('scenariste', 'scenariste.id_scenariste', '=', 'manga.id_scenariste')
-                ->orderBy('manga.id_manga')
+                ->orderBy('manga.id_manga', 'DESC')
                 ->get();
             return $liste;
         } catch (QueryException $exception) {
