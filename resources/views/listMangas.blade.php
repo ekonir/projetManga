@@ -4,6 +4,7 @@
 
     <h1></h1>
     <table class="table table-bordered table-striped">
+        <h1> Liste des Mangas </h1>
         <thead>
         <tr>
             <th>Couverture</th>
@@ -17,7 +18,7 @@
 
         </tr>
         </thead>
-        @foreach($mangas as $manga)
+        @foreach($mangas as $manga )
             <tr>
                 <td>
                     @if(file_exists(public_path('assets/images/'. $manga->couverture)))
