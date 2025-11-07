@@ -45,4 +45,30 @@ class MangaService
         }
     }
 
+    public function getManga($id)
+    {
+        try {
+            $manga = Manga::query()->find($id);
+            return $manga;
+        } catch (QueryException $exception) {
+            $userMessage = "Impossible d'accéder à la base de données.";
+            throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
+        }
+    }
+
+public function deleteManga($id)
+{
+    try {
+        $manga = Manga::find($id);
+        if  ($manga) {
+            $manga->delete();
+        } else {
+            throw new UserException("le manga avec l'ID $id est introuvable.");
+        }
+    } catch (QueryException $exception) {
+        throw new UserException("Impossible d'accéder à la base de données.", $exception-›getMessage(), $exception-›getCode());
+    }
+
+}
+
 }

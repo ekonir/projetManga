@@ -52,8 +52,13 @@ class MangaController extends Controller
     public function validManga(Request $request)
     {
         try {
+            $id = $request->input('id');
             $service = new MangaService();
-            $manga = new Manga();
+            if ($id) {
+                $manga = $service -> getManga($id);
+            } else {
+                $manga = new Manga();
+            }
 
             $manga->titre = $request->input('titre');
             $manga->id_genre = $request->input('genre');
@@ -73,6 +78,37 @@ class MangaController extends Controller
             return view('error', compact('exception'));
         }
     }
+    public function editManga($id)
+    {
+        try {
+            $service = new MangaService();
+            $manga = $service->getManga($id);
+
+            $service = new GenreService();
+            $genres = $service->getListGenres();
+            $service = new DessinateurService();
+            $dessinateurs= $service->getListDessinateur();
+            $service = new ScenaristeService();
+            $scenaristes = $service->getListScenariste();
+
+
+            return view('formManga', compact('manga','genres','dessinateurs','scenaristes'));
+        } catch (Exception $exception) {
+            return view('error', compact('exception'));
+        }
+    }
+
+    public function removeManga(int $id)
+    {
+        try {
+            $service = new MangaService();
+            $service->deleteManga($id);
+            return redirect()->route('listMangas')->with('success', 'Manga supprimé avec succès.');
+        } catch (Exception $exception) {
+            return view('error', compact('exception'));
+        }
+    }
+
 
 
 

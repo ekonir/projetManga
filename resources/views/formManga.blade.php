@@ -6,7 +6,7 @@
         {{ csrf_field() }}
         <input type="hidden" name="id" value="{{$manga -> id_manga}}">
 
-        <h1> @if($manga -> id_manga) Fish @else Ajout @endif d'un Manga</h1>
+        <h1> @if($manga -> id_manga) Fiche @else Ajout @endif d'un Manga</h1>
 
         <div class="col-md-12 card card-body bg-light">
             <div class="form-group">
@@ -16,12 +16,12 @@
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-3">Genre : </label>
+                <label class="col-md-3">Genre :</label>
                 <div class="col-md-6">
-                    <select class="form-select" name="genre">
-                        <option value="" disabled selected>Sélectionnez un genre</option>
+                    <select class="form-select @error('genre') border-danger @enderror" name="genre">
                         @foreach($genres as $genre)
-                            <option value="{{ $genre->id_genre }}">
+                            <option value="{{ $genre->id_genre }}"
+                                    @if($manga->id_genre == $genre->id_genre) selected @endif>
                                 {{ $genre->lib_genre }}
                             </option>
                         @endforeach
@@ -30,25 +30,26 @@
             </div>
 
             <div class="form-group">
-                <label class="col-md-3">Dessinateur : </label>
+                <label class="col-md-3">Dessinateur :</label>
                 <div class="col-md-6">
-                    <select class="form-select" name="dessinateur">
-                        <option value="" disabled selected>Sélectionnez un dessinateur</option>
+                    <select class="form-select @error('dessinateur') border-danger @enderror" name="dessinateur">
                         @foreach($dessinateurs as $dessinateur)
-                            <option value="{{ $dessinateur->id_dessinateur }}">
+                            <option value="{{ $dessinateur->id_dessinateur }}"
+                                    @if($manga->id_dessinateur == $dessinateur->id_dessinateur) selected @endif>
                                 {{ $dessinateur->nom_dessinateur }}
                             </option>
                         @endforeach
                     </select>
                 </div>
             </div>
+
             <div class="form-group">
-                <label class="col-md-3">scenariste : </label>
+                <label class="col-md-3">Scénariste :</label>
                 <div class="col-md-6">
-                    <select class="form-select" name="scenariste">
-                        <option value="" disabled selected>Sélectionnez un scenariste</option>
+                    <select class="form-select @error('scenariste') border-danger @enderror" name="scenariste" required>
                         @foreach($scenaristes as $scenariste)
-                            <option value="{{ $scenariste->id_scenariste }}">
+                            <option value="{{ $scenariste->id_scenariste }}"
+                                    @if($manga->id_scenariste == $scenariste->id_scenariste) selected @endif>
                                 {{ $scenariste->nom_scenariste }}
                             </option>
                         @endforeach
@@ -57,18 +58,15 @@
             </div>
 
             <div class="form-group">
-                <label class="col-md-3">Prix : </label>
-                <div class="col-md-3">
-                    <input type="number" step="0.01" name="prix" value="" class="form-control" required>
-                </div>
+                <label class="col-md-3 @error('prix') border-danger @enderror">Prix (€) :</label>
+                <input type="number" step="0.01" name="prix" value="{{ old('prix', $manga->prix) }}" class="form-control" required>
             </div>
 
             <div class="form-group">
-                <label class="col-md-3">Couverture : </label>
-                <div class="col-md-6">
-                    <input type="hidden" name="MAX_FILE_SIZE" value="204800">
-                    <input type="file" accept="image/*" name="couv" class="form-control">
-                </div>
+                <label class="col-md-3 @error('couv') border-danger @enderror">Couverture :</label>
+                <input type="hidden" name="MAX_FILE_SIZE" value="2048000">
+                <input type="file" accept="image/*" name="couv" class="form-control">
+
             </div>
 
             <hr>

@@ -7,7 +7,6 @@
         <thead>
         <tr>
             <th>Couverture</th>
-            <th>ID</th>
             <th>Titre</th>
             <th>Genre</th>
             <th>Dessinateur</th>
@@ -27,8 +26,6 @@
                     @else
                         <img src="{{asset('assets/images/erreur.png')}}" alt="Image Manquante" style="height:150px;">
                 @endif
-
-                <td>{{ $manga->id_manga }}</td>
                 <td>{{ $manga->titre }}</td>
                 <td>{{ $manga->lib_genre }}</td>
                 <td>{{ $manga->nom_dessinateur }}</td>
@@ -37,11 +34,11 @@
                 </td>
 
                 <td>
-                    <a href="{{url('/')}}"><i class="bi bi-pencil"></i></a>
+                    <a href="{{ route('editManga',$manga->id_manga) }}"><i class="bi bi-pencil"></i></a>
                 </td>
                 <td>
                     <a onclick="return confirm('Supprimer ce manga ?')"
-                       href="{{ route('editManga',$manga->id_manga) }}"><i class="bi bi-trash3"></i></a>
+                       href="{{ route('removeManga',$manga->id_manga) }}"><i class="bi bi-trash3"></i></a>
                 </td>
             </tr>
         @endforeach
